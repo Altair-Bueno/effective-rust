@@ -1,0 +1,21 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+min_version = "2026.12"
+
+[tools]
+typos = "1.53"
+
+[settings]
+experimental = true
+
+[hooks]
+postinstall = [
+  "mise generate git-pre-commit --write --hook pre-commit --task pre-commit",
+]
+
+[tasks.typos]
+description = "Check spelling with typos"
+run = "typos"
+
+[tasks.pre-commit]
+description = "Check what a commit must pass: spelling"
+depends = ["typos"]
