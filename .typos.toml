@@ -1,0 +1,6 @@
+[files]
+extend-exclude = ["skills/effective-rust/evals/"]
+
+[default.extend-words]
+ND = "ND"
+ratatui = "ratatui"
